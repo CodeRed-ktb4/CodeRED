@@ -1,4 +1,3 @@
-def solution(board, commands):
     """
     board
     [
@@ -15,6 +14,8 @@ def solution(board, commands):
         [3, 1]
     ]
     """
+# 문제점 -> 뒤에 이미 옮긴 앱 2번째에서 무한루프, 타임아웃 
+def solution(board, commands):
     board_dict = {} # 앱:[i,j,size]
     N = len(board)
     M = len(board[0])
@@ -49,13 +50,13 @@ def solution(board, commands):
             for dapp in board_dict:
                 if dapp == now: continue
                 i2, j2, size2 = board_dict[dapp]
-                # 내 뒤쪽에 있는 앱은 유지 
-                if arrow == 1 and j2 < j: continue          
-                if arrow == 2 and i2 < i: continue                
-                if arrow == 3 and j2 + size2 > j + size: continue   
-                if arrow == 4 and i2 + size2 > i + size: continue  
+                # 내 뒤쪽에 있는 앱은 밀지 않음 -> 피드백 
+                if arrow == 1 and j2 < j: continue                  # 오른쪽으로 가는데 상대가 내 왼쪽(뒤)
+                if arrow == 2 and i2 < i: continue                  # 아래로 가는데 상대가 내 위(뒤)
+                if arrow == 3 and j2 + size2 > j + size: continue   # 왼쪽으로 가는데 상대가 내 오른쪽(뒤)
+                if arrow == 4 and i2 + size2 > i + size: continue   # 위로 가는데 상대가 내 아래(뒤)
                 if i < i2 + size2 and i2 < i + size and j < j2 + size2 and j2 < j + size:
-                    stack.append(dapp) # 겹친 앱을 스택에 넣음
+                    stack.append(dapp)   # 겹친 앱을 스택에 넣음 -> 다음 차례에 움직임
                     move = True
                     break
 
