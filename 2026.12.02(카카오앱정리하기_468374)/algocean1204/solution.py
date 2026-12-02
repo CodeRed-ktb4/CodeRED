@@ -1,3 +1,5 @@
+# 문제점 -> 뒤에 이미 옮긴 앱 2번째에서 무한루프, 타임아웃
+def solution(board, commands):
     """
     board
     [
@@ -14,8 +16,6 @@
         [3, 1]
     ]
     """
-# 문제점 -> 뒤에 이미 옮긴 앱 2번째에서 무한루프, 타임아웃 
-def solution(board, commands):
     board_dict = {} # 앱:[i,j,size]
     N = len(board)
     M = len(board[0])
