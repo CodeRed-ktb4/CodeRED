@@ -1,0 +1,87 @@
+#include <vector>
+
+const int N_APPS_MAX = 100;
+
+const int dx[] = { 0, 1, 0, -1, 0 };
+const int dy[] = { 0, 0, 1, 0, -1 };
+
+struct App {
+    int x;
+    int y;
+    int size;
+};
+
+int width;
+int height;
+int n_apps = 0;
+App apps[N_APPS_MAX + 1] = {};
+
+void move(int id, int arrow, int distance) {
+    auto& [ x, y, size ] = apps[id];
+    x = (x + distance * dx[arrow] + (width - size + 1)) % (width - size + 1);
+    y = (y + distance * dy[arrow] + (height - size + 1)) % (height - size + 1);
+    
+    for (int i = 1; i <= n_apps; i++) {
+        if (i == id) {
+            continue ;
+        }
+        auto [ xi, yi, size_i ] = apps[i];
+        const bool x_hit = x < xi + size_i && xi < x + size;
+        const bool y_hit = y < yi + size_i && yi < y + size;
+        if (x_hit && y_hit) {
+            if (arrow == 1) {
+                move(i, arrow, x + size - xi);
+            } else if (arrow == 2) {
+                move(i, arrow, y + size - yi);
+            } else if (arrow == 3) {
+                move(i, arrow, xi + size_i - x);
+            } else if (arrow == 4) {
+                move(i, arrow, yi + size_i - y);
+            }
+        }
+    }
+}
+
+std::vector<std::vector<int>> solution(
+    std::vector<std::vector<int>> board,
+    std::vector<std::vector<int>> commands
+) {
+    height = board.size();
+    width = board[0].size();
+
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int id = board[y][x];
+            if (id == 0 || apps[id].size > 0) {
+                continue ;
+            }
+            
+            int size;
+            for (size = 1; x + size < width; size++) {
+                if (board[y][x] != board[y][x + size]) {
+                    break ;
+                }
+            }
+            apps[id] = { x, y , size };
+            n_apps = std::max(n_apps, id);
+        }
+    }
+    
+    for (auto& command : commands) {
+        move(command[0], command[1], 1);
+    }
+
+    std::vector<std::vector<int>> answer(height);
+    for (int y = 0; y < height; y++) {
+        answer[y].resize(width, 0);
+    }
+    for (int id = 1; id <= n_apps; id++) {
+        const auto [ x, y, size ] = apps[id];
+        for (int yi = y; yi < y + size; yi++) {
+            for (int xi = x; xi < x + size; xi++) {
+                answer[yi][xi] = id;
+            }
+        }
+    }
+    return answer;
+}
