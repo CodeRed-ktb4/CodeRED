@@ -1,4 +1,5 @@
 #include <vector>
+#include <algorithm>
 
 const int N_APPS_MAX = 100;
 
@@ -21,6 +22,8 @@ void move(int id, int arrow, int distance) {
     x = (x + distance * dx[arrow] + (width - size + 1)) % (width - size + 1);
     y = (y + distance * dy[arrow] + (height - size + 1)) % (height - size + 1);
     
+    std::vector<int> affected_ids = {};
+    affected_ids.reserve(n_apps);
     for (int i = 1; i <= n_apps; i++) {
         if (i == id) {
             continue ;
@@ -29,15 +32,28 @@ void move(int id, int arrow, int distance) {
         const bool x_hit = x < xi + size_i && xi < x + size;
         const bool y_hit = y < yi + size_i && yi < y + size;
         if (x_hit && y_hit) {
-            if (arrow == 1) {
-                move(i, arrow, x + size - xi);
-            } else if (arrow == 2) {
-                move(i, arrow, y + size - yi);
-            } else if (arrow == 3) {
-                move(i, arrow, xi + size_i - x);
-            } else if (arrow == 4) {
-                move(i, arrow, yi + size_i - y);
-            }
+            affected_ids.push_back(i);
+        }
+    }
+    std::sort(affected_ids.begin(),
+              affected_ids.end(),
+              [&arrow](const int& a, const int& b) {
+                  if (arrow == 1 || arrow == 3) {
+                      return apps[a].x * dx[arrow] > apps[b].x * dx[arrow];
+                  } else {
+                      return apps[a].y * dy[arrow] > apps[b].y * dy[arrow];
+                  }
+              });
+    for (int id : affected_ids) {
+        auto [ xi, yi, size_i ] = apps[id];
+        if (arrow == 1) {
+            move(id, arrow, x + size - xi);
+        } else if (arrow == 2) {
+            move(id, arrow, y + size - yi);
+        } else if (arrow == 3) {
+            move(id, arrow, xi + size_i - x);
+        } else if (arrow == 4) {
+            move(id, arrow, yi + size_i - y);
         }
     }
 }
@@ -87,7 +103,6 @@ std::vector<std::vector<int>> solution(
 }
 
 /*
-
 1 1 1 1 2 2
 1 1 1 1 2 2
 1 1 1 1 3 4
@@ -95,9 +110,6 @@ std::vector<std::vector<int>> solution(
 7 7 7 8 8 8
 7 7 7 8 8 8
 7 7 7 8 8 8
-
 [[1, 1, 1, 1, 2, 2], [1, 1, 1, 1, 2, 2], [1, 1, 1, 1, 3, 4], [1, 1, 1, 1, 5, 6], [8, 8, 8, 7, 7, 7], [8, 8, 8, 7, 7, 7], [8, 8, 8, 7, 7, 7]]
-
 [[2, 2, 1, 1, 1, 1], [2, 2, 1, 1, 1, 1], [3, 4, 1, 1, 1, 1], [5, 6, 1, 1, 1, 1], [7, 7, 7, 8, 8, 8], [7, 7, 7, 8, 8, 8], [7, 7, 7, 8, 8, 8]]
-
 */
