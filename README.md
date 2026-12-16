@@ -28,7 +28,7 @@ KTB4 코딩테스트 동아리 **CodeRed**의 공식 풀이 저장소입니다.
 | --- | --- | --- | --- | --- |
 | 1 | 2026.12.02 (수) | [카카오 앱 정리하기](https://school.programmers.co.kr/learn/courses/30/lessons/468374) | Lv.3 | BFS · DFS · 다익스트라 |
 | 2 | 2026.12.09 (수) | 미정 | Lv.3 | 이진 트리 · 이진 탐색(파라메트릭 서치) |
-| 3 | 2026.12.16 (수) | 미정 | Lv.4 ~ 5 | — |
+| 3 | 2026.12.16 (수) | [미로 탈출](https://school.programmers.co.kr/learn/courses/30/lessons/81304) | Lv.4 | — |
 
 - 1 ~ 2주차: Lv.3 1문제 + 개인 이론 정리
 - 3주차부터: Lv.4 ~ 5 1문제
